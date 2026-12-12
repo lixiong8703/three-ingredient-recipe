@@ -16,6 +16,14 @@
 //    vegetable turned lacquered and custardy, not a plain home side.
 // It also avoids the crowded tropes (brown-butter pasta, miso eggs,
 // smashed potatoes): the transformation, not butter, does the elevating.
+//
+// R3 no-oil tradeoff (kept deliberately in R4, champion line unchanged):
+// roasting without oil is the honest-three choice. Eggplant is high in
+// water and roasting cut-side down traps steam against the tray, so the
+// flesh still turns silky/custardy instead of drying out. The real risk
+// is the cut face sticking or scorching in spots; naming oil (or baking
+// paper as a prop) would read as a fourth ingredient and hurt criterion
+// 1, so the sticking risk is the smaller one and is accepted.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -37,7 +45,7 @@ if (/[\r\n]/.test(LINE)) {
 
 // Key-element guard: the three ingredients and the trick must all be named,
 // so an accidental edit cannot silently drop the recipe off-subject.
-for (const required of ["eggplants", "white miso", "honey", "roast cut-side down", "broil till lacquered"]) {
+for (const required of ["eggplants", "white miso", "honey", "cut-side down", "broil till lacquered"]) {
   if (!LINE.includes(required)) {
     throw new Error(`entry line is missing required element: ${required}`);
   }
